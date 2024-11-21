@@ -27,3 +27,7 @@ Testing this code on minikube is tricky, hence used EKS
 
 12. The output should be similar to what is shown below:
 > {"pods":[{"name":"read-cluster-deploy-595cb4b6db-xrg5h","namespace":"default","status":"Running"},{"name":"t-16992-8597cd9f6d-6pqdg","namespace":"default","status":"Running"},{"name":"aws-node-dh8h8","namespace":"kube-system","status":"Running"},{"name":"aws-node-wcc6d","namespace":"kube-system","status":"Running"},{"name":"coredns-586b798467-d2qtz","namespace":"kube-system","status":"Running"},{"name":"coredns-586b798467-mxj5q","namespace":"kube-system","status":"Running"},{"name":"kube-proxy-7x4pz","namespace":"kube-system","status":"Running"},{"name":"kube-proxy-9ftr9","namespace":"kube-system","status":"Running"}]}
+
+## NOTE
+sometimes kubectl command is unable to set the context for AWS EKS on minikube, use eksctl in such cases, as
+> `eksctl utils write-kubeconfig --cluster=test-observability-cluster --region=us-east-1`
