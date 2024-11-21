@@ -1,6 +1,11 @@
+### Use eksctl to set cluster context
+Sometimes, kubectl command is unable to set the context to point to EKS cluster. In such cases, use eksctl, as \
+`eksctl utils write-kubeconfig --cluster=test-observability-cluster --region=us-east-1`
+
 ### Install prometheus stack
 `helm install prometheus prometheus-community/kube-prometheus-stack --namespace monitoring --create-namespace`
 
+### Accessing the Grafana and Prometheus UI via browser
 Since this is EKS, the services created under `monitoring` namespace will need to be exposed as LoadBalancer service. Hence edit the following services to change to Loadbalancer
 ```
 k edit svc prometheus-kube-prometheus-prometheus -n monitoring
